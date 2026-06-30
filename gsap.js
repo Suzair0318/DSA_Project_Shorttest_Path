@@ -1,18 +1,14 @@
-const header = document.querySelector("header");
-const canvas = document.querySelector(".drawing-area");
+const canvas = document.querySelector(".canvas-wrap");
+const panel = document.querySelector(".results-panel");
 
-const tl = new TimelineMax();
-
-tl.fromTo(
+gsap.fromTo(
   canvas,
-  1,
-  { height: "0vh" },
-  { height: "100vh" },
-  { ease: Power2.easeInOut }
-).fromTo(
-  header,
-  1.5,
-  { y: "-800%", opacity: "0" },
-  { y: "0%", opacity: "1" },
-  { ease: Power2.easeInOut }
+  { opacity: 0 },
+  { opacity: 1, duration: 0.4, ease: "power1.out" }
+);
+
+gsap.fromTo(
+  panel,
+  { opacity: 0, y: 8 },
+  { opacity: 1, y: 0, duration: 0.4, ease: "power1.out", delay: 0.1 }
 );

@@ -5,60 +5,134 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
     <link rel="shortcut icon" href="./favicon.ico" type="image/x-icon" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="./style.css" />
-    <title>Shortest Path Using Dijkstrar</title>
+    <title>Shortest Path Using Dijkstra</title>
   </head>
   <body>
-    <header>
-      <div class="title">
-        <a href="index.html">Shortest Path Finder</a>
-        <a href="./instructions.html"
-          ><img
-            src="https://cdn4.iconfinder.com/data/icons/web-mobile1/100/Untitled-8-512.png"
-            alt=""
-        /></a>
-      </div>
-      <div class="options">
-        <div>
-          <button class="outline-btn" id="add-edge-enable" onclick="addEdges()">
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <h1>Shortest Path Finder</h1>
+          <span class="badge">Dijkstra Algorithm</span>
+        </div>
+        <a class="help-link" href="./instructions.html" title="Instructions">?</a>
+      </header>
+
+      <section class="toolbar">
+        <div class="tool-group">
+          <span class="group-label">Graph</span>
+          <button class="btn" id="add-edge-enable" onclick="addEdges()">
             Add edges
           </button>
           <button
-            class="outline-btn reset-btn"
+            class="btn btn-muted"
+            id="clear-btn"
             onclick="resetDrawingArea()"
             disabled
           >
             Clear
           </button>
         </div>
-        <div>
+        <div class="tool-group">
+          <span class="group-label">Find path</span>
           <input
             type="text"
             inputmode="numeric"
             id="source-node"
-            placeholder="Source Node"
+            placeholder="From"
+          />
+          <span class="arrow">→</span>
+          <input
+            type="text"
+            inputmode="numeric"
+            id="dest-node"
+            placeholder="To"
           />
           <button
-            class="outline-btn run-btn"
-            onclick="findShortestPath(this)"
+            class="btn btn-primary run-btn"
+            onclick="findShortestPath()"
             disabled
           >
             Run
           </button>
+          <button
+            class="btn btn-muted"
+            id="replay-path-btn"
+            onclick="replayPathAnimation()"
+            disabled
+          >
+            Replay
+          </button>
         </div>
-      </div>
-    </header>
-    <div class="drawing-area">
-      <p class="click-instruction">Click to create node</p>
+      </section>
+
+      <main class="workspace">
+        <section class="canvas-wrap">
+          <div class="drawing-area" id="drawing-area">
+            <svg class="axis-svg" id="axis-svg" aria-hidden="true"></svg>
+            <div class="graph-plane" id="graph-plane">
+              <p class="click-instruction">Click anywhere to add a node</p>
+              <div class="path-banner hidden" id="path-banner">
+                <span class="path-banner-label">Shortest route</span>
+                <span id="path-banner-text"></span>
+              </div>
+              <div class="path-traveler hidden" id="path-traveler"></div>
+            </div>
+          </div>
+          <div class="canvas-footer">
+            <div class="path-legend">
+              <span><i class="swatch swatch-edge"></i> Edge</span>
+              <span><i class="swatch swatch-path"></i> Shortest path</span>
+              <span><i class="swatch swatch-start"></i> Start</span>
+              <span><i class="swatch swatch-end"></i> End</span>
+              <span class="legend-note">Coordinates: x → right, y → up</span>
+            </div>
+          </div>
+        </section>
+
+        <aside class="results-panel">
+          <div class="panel-block">
+            <h2>Status</h2>
+            <p id="graph-summary">Create nodes and edges, then click Run.</p>
+          </div>
+
+          <div class="panel-block panel-highlight">
+            <h2>Result</h2>
+            <p id="selected-path-text">
+              Enter source and destination, then run the algorithm.
+            </p>
+          </div>
+
+          <div class="panel-block panel-grow">
+            <h2>All distances</h2>
+            <div class="path"></div>
+          </div>
+
+          <div class="panel-block panel-steps">
+            <h2>Algorithm steps</h2>
+            <ol id="steps-list">
+              <li>Create nodes and connect them with weighted edges.</li>
+              <li>Enter start and end nodes, then click Run.</li>
+              <li>Pick the unvisited node with the smallest distance.</li>
+              <li>Update neighbor distances until all nodes are done.</li>
+            </ol>
+          </div>
+        </aside>
+      </main>
+
+      <footer>
+        <p>Created by <span>Ayesha Babar</span></p>
+      </footer>
     </div>
-    <div class="path"></div>
-  
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.3.1/gsap.min.js"></script>
     <script src="./gsap.js"></script>
     <script src="./script.js"></script>
-    <footer>
-      <p>Created/Developed By <span>Anas Irfan & Fayyaz Ali</span></p>
-    </footer>
   </body>
 </html>

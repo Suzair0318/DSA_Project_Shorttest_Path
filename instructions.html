@@ -4,74 +4,76 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="style.css" />
+    <title>Instructions | Shortest Path Finder</title>
     <style>
-      body {
-        width: 100%;
-        height: 100vh;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        overflow-y: scroll;
+      .instructions-page {
+        max-width: 640px;
+        margin: 40px auto;
+        padding: 0 24px 48px;
       }
-      .inline {
-        background-color: #333;
-        position: static;
+
+      .instructions-page h2 {
+        font-size: 1.4rem;
+        margin-bottom: 16px;
+      }
+
+      .instructions-page ul {
+        padding-left: 20px;
+        display: grid;
+        gap: 10px;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+      }
+
+      .instructions-page li {
+        line-height: 1.5;
+      }
+
+      .back-link {
         display: inline-block;
-        text-align: center;
-        line-height: 40px;
-        margin: 1rem;
-      }
-      .continue-link {
-        padding: 16px 20px;
-        border-radius: 10px;
-        outline: 0;
-        cursor: pointer;
-        margin: 1.5rem 0;
-        box-shadow: none;
-        font-weight: bold;
-        text-transform: uppercase;
-        font-family: Arial, Helvetica, sans-serif;
-        letter-spacing: 1px;
+        margin-top: 28px;
+        padding: 10px 18px;
+        background: var(--accent);
+        color: #fff;
         text-decoration: none;
-        color: #333;
-        border: 2px solid #10a881;
+        border-radius: var(--radius-sm);
+        font-size: 0.875rem;
+        font-weight: 500;
       }
-      .continue-link:active {
-        color: #10a881;
+
+      .back-link:hover {
+        background: var(--accent-hover);
       }
     </style>
-    <title>Instructions | Shortest Path Using Dijkstra Algo</title>
   </head>
   <body>
-    <header>
-      <div class="title">
-        <a href="index.html">Shortest Path Finder</a>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <h1>Shortest Path Finder</h1>
+          <span class="badge">Instructions</span>
+        </div>
+      </header>
+
+      <div class="instructions-page">
+        <h2>How to use</h2>
+        <ul>
+          <li>Click on the canvas to create nodes.</li>
+          <li>When done, click <strong>Add edges</strong> and connect two nodes at a time.</li>
+          <li>Edge weights are set automatically — click a weight to edit it.</li>
+          <li>Enter <strong>From</strong> (source) and <strong>To</strong> (destination) node numbers.</li>
+          <li>Click <strong>Run</strong> to compute and animate the shortest path.</li>
+          <li>Click any row in the results list to view another path.</li>
+        </ul>
+        <a href="index.html" class="back-link">Back to app</a>
       </div>
-    </header>
-    <div class="block inline" style="margin-left: -100px">A</div>
-    <div class="block inline" style="margin-left: 200px">B</div>
-    <main>
-      <h3>Instructions</h3>
-      <ul>
-        <li>Click anywhere on the screen to create a node.</li>
-        <li>After you finished adding nodes, start adding edges.</li>
-        <li>Click button "Add edges" before adding edges.</li>
-        <li>Edges can be added by clicking one node and then other node.</li>
-        <li>All edges have default weight scaled to the size between them.</li>
-        <li>
-          You can click on the existing weight and change it according to the
-          need.
-        </li>
-        <li>
-          Enter the source vertex in input box and click "Run" to find minimum
-          cost path.
-        </li>
-        <li>
-          Before clicking run, make sure all weights are as you need them to be.
-        </li>
-      </ul>
-    </main>
-    <a href="index.html" class="continue-link">Continue ></a>
+    </div>
   </body>
 </html>
